@@ -71,7 +71,24 @@ class Catalogo
 
         return $this->categorias;
     }
+    public function cadastrarProduto(array $dados): bool
+{
+        $sql = 'INSERT INTO produtos
+                (nome, preco, descricao, estoque, imagem, categoria_id)
+                VALUES
+                (:nome, :preco, :descricao, :estoque, :imagem, :categoria_id)';
 
+            $consulta = $this->conexao->prepare($sql);
+
+        return $consulta->execute([
+            ':nome' => trim($dados['nome']),
+            ':preco' => $dados['preco'],
+            ':descricao' => $dados['descricao'] ?: null,
+            ':estoque' => $dados['estoque'],
+            ':imagem' => $dados['imagem'] ?: null,
+            ':categoria_id' => $dados['categoria_id'],
+        ]);
+}
     private function mapearProdutos(array $linhas): array
     {
         return array_map(
