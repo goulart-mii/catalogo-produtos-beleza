@@ -1,102 +1,80 @@
-#  Sistema de Catálogo de Produtos de Beleza
+# Sistema de Catálogo de Produtos de Beleza
 
-Trata-se de um trabalho acadêmico que tem como objetivo desenvolver a especificação inicial de um sistema. O projeto consiste em um catálogo de produtos de beleza, considerando as dificuldades enfrentadas na organização e apresentação das informações dos produtos, bem como na localização de itens específicos e comparação entre diferentes opções.
+Projeto acadêmico desenvolvido individualmente no curso de Análise e Desenvolvimento de Sistemas (ADS).
 
-## Usuários
-
-- **Administrador:** responsável pelo cadastro, edição e exclusão dos produtos.
-- **Cliente:** responsável pela consulta e localização dos produtos no catálogo.
+O sistema permite consultar produtos de beleza e oferece uma área administrativa para gerenciar os produtos cadastrados.
 
 ## Funcionalidades
 
-- Visualização do catálogo de produtos.
-- Localização de produtos.
+### Catálogo público
+- Visualização dos produtos.
+- Pesquisa por nome.
+- Filtro por categoria.
+- Consulta de preços, descrições e disponibilidade.
+
+### Área administrativa
+- Login e logout do administrador.
 - Cadastro de produtos.
-- Edição de produtos cadastrados.
-- Exclusão de produtos cadastrados.
+- Edição de produtos.
+- Exclusão de produtos.
+- Acesso restrito por autenticação.
 
-## Objetivo
-
-Organizar e facilitar a consulta aos produtos de beleza, permitindo a visualização e localização dos itens disponíveis.
-
-## Equipe
-
-- Camily Vitória de Souza Goulart – Desenvolvimento individual.
-
-## Arquitetura do Sistema
-
-O sistema é composto por quatro blocos principais:
-
-- **Interface:** permite que o administrador cadastre produtos e o cliente visualize e pesquise o catálogo.
-- **Back-end:** processa as solicitações e realiza operações de cadastro, edição e exclusão.
-- **Banco de dados:** armazena informações dos produtos, como nome, preço, categoria, descrição, estoque e imagem.
-- **Servidor:** disponibiliza o sistema para acesso pelo navegador.
-
-## Interfaces e Dados Manipulados
-
-### Página inicial / Catálogo
-- Mensagem de boas-vindas;
-- Menu de navegação;
-- Barra de pesquisa;
-- Categorias de produtos;
-- Catálogo de produtos disponíveis.
-
-### Página de cadastro de produtos
-- Formulario de cadastro;
-- Campos de nome, preço, categoria, descrição, estoque e imagem;
-- Botão para salvar o cadastro.
-
-## Diagramas UML
-
-- [Diagrama de Casos de Uso](docs/Casos%20de%20Uso.png)
-- [Diagrama de Classes](docs/Diagrama%20de%20Classes.png)
-
-## Plano detalhado
-
-- [Plano do Projeto](docs/plano-projeto.md)
-
-O desenvolvimento será realizado individualmente, utilizando VS Code, HTML, CSS, PHP, MySQL, XAMPP e GitHub.
-
-O acompanhamento será feito por meio da organização das etapas, definição de prazos, testes das funcionalidades e registro das alterações no GitHub.
-
-## Riscos e Ações Preventivas
-
-- **Perda de dados:** realizar backups periódicos do banco de dados.
-- **Produtos com disponibilidade incorreta:** atualizar frequentemente o status dos produtos.
-- **Sistema inoperável por falta de manutenção:** realizar manutenção preventiva e testes periódicos.
-
-
-## Primeiro incremento funcional
-
-A primeira implementação do sistema contempla a visualização e localização de produtos no catálogo.
-
-### Funcionalidades implementadas
-
-- Visualização dos produtos cadastrados.
-- Pesquisa de produtos por nome.
-- Filtro de produtos por categoria.
-- Consulta das informações armazenadas no banco de dados.
-
-### Tecnologias utilizadas
+## Tecnologias utilizadas
 
 - PHP
 - HTML
 - CSS
-- MySQL
+- MySQL/MariaDB
 - XAMPP
+- Visual Studio Code
+- Git e GitHub
 
-### Estrutura da implementação
+## Requisitos para execução
 
-- `index.php`: página principal do catálogo.
-- `assets/`: arquivos de estilo.
-- `classes/`: classes Produto, Categoria, Catalogo e Cliente.
-- `config/`: configuração da conexão com o banco de dados.
-- `database/`: script SQL para criação das tabelas e dados de demonstração.
+- Windows.
+- XAMPP instalado, com Apache e MySQL.
+- Navegador atualizado.
 
-### Execução local
+## Instalação e execução
 
-1. Colocar os arquivos do projeto em uma pasta dentro de `C:\xampp\htdocs\`.
-2. Iniciar Apache e MySQL pelo XAMPP.
-3. Importar o arquivo `database/catalogo_beleza.sql` pelo phpMyAdmin.
-4. Conferir a conexão no arquivo `config/conexao.php`.
-5. Acessar o catálogo pelo navegador, utilizando `http://localhost/NOME-DA-PASTA/`.
+1. Baixe ou clone este repositório.
+2. Coloque a pasta do projeto em `C:\xampp\htdocs\`.
+3. Abra o XAMPP e inicie os serviços Apache e MySQL.
+4. Acesse o phpMyAdmin pelo navegador: `http://localhost/phpmyadmin`.
+5. Importe o arquivo `database/catalogo_beleza.sql`.
+6. Confira as configurações de conexão com o banco no arquivo `config/conexao.php`.
+7. Acesse o sistema pelo endereço: `http://localhost/catalogo-produtos-beleza/`.
+
+## Acesso administrativo
+
+O acesso à área administrativa exige usuário e senha cadastrados na tabela `administradores` do banco de dados.
+
+Na primeira instalação, é necessário cadastrar um administrador. A senha deve ser armazenada utilizando o recurso `password_hash()` do PHP, compatível com a verificação realizada por `password_verify()`.
+
+Não compartilhe credenciais nem inclua senhas reais no repositório.
+
+## Estrutura do projeto
+
+- `index.php`: página inicial e catálogo.
+- `admin.php`: gerenciamento dos produtos.
+- `login.php`: autenticação administrativa.
+- `logout.php`: encerramento da sessão.
+- `editar.php`: edição de produtos.
+- `excluir.php`: exclusão de produtos.
+- `classes/`: classes e regras do sistema.
+- `config/`: conexão com o banco e autenticação.
+- `database/`: script de criação do banco de dados.
+- `assets/`: arquivos CSS.
+- `docs/`: documentação, diagramas e registros de testes.
+
+## Documentação
+
+A pasta `docs/` contém os diagramas, o plano do projeto, os casos de teste, os resultados dos testes, o relatório de ajustes e a análise de segurança.
+
+## Limitações
+
+O sistema é um projeto acadêmico executado em ambiente local. Não possui funcionalidades de compra, pagamento ou cadastro de clientes e não está preparado para implantação em produção.
+
+## Desenvolvimento
+
+Projeto individual desenvolvido por Camily Vitória de Souza Goulart.

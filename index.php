@@ -36,6 +36,13 @@ function escapar(?string $valor): string
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+    <header class="cabecalho">
+        <a href="login.php" class="botao-admin">
+            Área Administrativa
+        </a>
+    </header>
+
+
     <header class="topo">
         <div class="container">
             <p class="marca">Catálogo de Beleza</p>

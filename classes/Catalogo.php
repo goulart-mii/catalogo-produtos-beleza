@@ -23,6 +23,28 @@ class Catalogo
         return $this->produtos;
     }
 
+    public function buscarPorId(int $id): ?Produto
+{
+    $sql = 'SELECT p.id, p.nome, p.preco, p.descricao, p.estoque, p.imagem,
+                   c.id AS categoria_id, c.nome AS categoria_nome
+            FROM produtos p
+            INNER JOIN categorias c ON c.id = p.categoria_id
+            WHERE p.id = :id';
+
+    $consulta = $this->conexao->prepare($sql);
+    $consulta->execute([':id' => $id]);
+
+    $linha = $consulta->fetch();
+
+    if (!$linha) {
+        return null;
+    }
+
+    $produtos = $this->mapearProdutos([$linha]);
+
+    return $produtos[0];
+}
+
     public function buscarPorNome(string $nome, int $categoriaId = 0): array
     {
         $sql = 'SELECT p.id, p.nome, p.preco, p.descricao, p.estoque, p.imagem,
@@ -78,7 +100,7 @@ class Catalogo
                 VALUES
                 (:nome, :preco, :descricao, :estoque, :imagem, :categoria_id)';
 
-            $consulta = $this->conexao->prepare($sql);
+        $consulta = $this->conexao->prepare($sql);
 
         return $consulta->execute([
             ':nome' => trim($dados['nome']),
@@ -89,6 +111,42 @@ class Catalogo
             ':categoria_id' => $dados['categoria_id'],
         ]);
 }
+
+    public function atualizarProduto(int $id, array $dados): bool
+    {
+        $sql = 'UPDATE produtos
+                SET nome = :nome,
+                    preco = :preco,
+                    descricao = :descricao,
+                    estoque = :estoque,
+                    imagem = :imagem,
+                    categoria_id = :categoria_id
+                WHERE id = :id';
+
+        $consulta = $this->conexao->prepare($sql);
+
+        return $consulta->execute([
+            ':nome' => trim($dados['nome']),
+            ':preco' => $dados['preco'],
+            ':descricao' => $dados['descricao'] ?: null,
+            ':estoque' => $dados['estoque'],
+            ':imagem' => $dados['imagem'] ?: null,
+            ':categoria_id' => $dados['categoria_id'],
+            ':id' => $id,
+        ]);
+    }
+
+    public function excluirProduto(int $id): bool
+{
+    $sql = 'DELETE FROM produtos WHERE id = :id';
+
+    $consulta = $this->conexao->prepare($sql);
+
+    return $consulta->execute([
+        ':id' => $id,
+    ]);
+}
+
     private function mapearProdutos(array $linhas): array
     {
         return array_map(

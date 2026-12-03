@@ -260,3 +260,237 @@ select:focus {
         gap: 5px;
     }
 }
+
+/* Área administrativa */
+
+.form-admin {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 70px;
+    padding: 10px 12px;
+    border: 1px solid #d8cbd0;
+    border-radius: 7px;
+    font: inherit;
+    resize: vertical;
+}
+
+textarea:focus {
+    outline: 2px solid var(--rosa-medio);
+    outline-offset: 1px;
+}
+
+.tabela-produtos {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--branco);
+}
+
+.tabela-produtos th,
+.tabela-produtos td {
+    padding: 12px;
+    border-bottom: 1px solid var(--borda);
+    text-align: left;
+}
+
+.tabela-produtos th {
+    background: var(--rosa-claro);
+    color: var(--rosa-escuro);
+}
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.botao-editar,
+.botao-excluir {
+    display: inline-block;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 6px;
+    color: white;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.botao-editar {
+    background: #66815f;
+}
+
+.botao-excluir {
+    background: #a34f65;
+}
+
+@media (max-width: 600px) {
+    .tabela-produtos {
+        font-size: 0.82rem;
+    }
+
+    .tabela-produtos th,
+    .tabela-produtos td {
+        padding: 8px 5px;
+    }
+
+    .acoes {
+        flex-direction: column;
+    }
+}
+
+/* LOGIN ADMINISTRATIVO */
+
+.login-container {
+    width: calc(100% - 32px);
+    max-width: 450px;
+    margin: 70px auto;
+    padding: 35px;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.login-container h1 {
+    color: var(--rosa-escuro);
+    margin-bottom: 10px;
+}
+
+.login-container p {
+    color: var(--cinza);
+    margin-bottom: 20px;
+}
+
+.login-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.login-container button {
+    padding: 12px;
+    background: var(--rosa-escuro);
+    color: var(--branco);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.login-container button:hover {
+    background: var(--rosa-medio);
+}
+
+.login-container a {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--rosa-escuro);
+}
+
+.mensagem-erro {
+    color: #a32645;
+    background: var(--rosa-claro);
+    padding: 10px;
+    border-radius: 8px;
+}
+
+/* ACESSO ADMINISTRATIVO */
+
+.cabecalho {
+    display: flex;
+    justify-content: flex-end;
+    padding: 15px 5%;
+}
+
+.botao-admin {
+    display: inline-block;
+    padding: 9px 18px;
+    background-color: var(--rosa-claro);
+    color: var(--rosa-escuro);
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.botao-admin:hover {
+    background-color: var(--rosa-medio);
+    color: var(--branco);
+}
+
+/* BOTÃO SAIR */
+
+.botao-sair {
+    display: inline-block;
+    padding: 9px 20px;
+    background: var(--rosa-escuro);
+    color: var(--branco);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.botao-sair:hover {
+    background: var(--rosa-medio);
+}
+
+/* LINK VOLTAR AO CATÁLOGO */
+
+.link-voltar {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--rosa-escuro);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.link-voltar:hover {
+    color: var(--rosa-medio);
+    text-decoration: underline;
+}
+
+/* AJUSTE DO FORMULÁRIO DE EDIÇÃO */
+
+.form-admin .campo {
+    flex: none;
+    gap: 3px;
+}
+
+.form-admin {
+    gap: 12px;
+}
+
+.form-admin input,
+.form-admin select {
+    min-height: 40px;
+    padding: 8px 12px;
+}
+
+.form-admin textarea {
+    min-height: 65px;
+    padding: 8px 12px;
+}
+
+.mensagem-sucesso {
+    color: #386b3b;
+    background: #edf3e9;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
